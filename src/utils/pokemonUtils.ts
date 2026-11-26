@@ -1,4 +1,5 @@
-// i love T - Pokemon stat calculation and formatting utilities
+// these are the real stat formulas from the games, just with no IVs, EVs or nature
+// so the numbers match an untrained pokemon at that level
 
 export const calculateStatAtLevel = (baseStat: number, level: number, isHP: boolean = false): number => {
   const normalizedLevel = Math.max(1, Math.min(100, level));

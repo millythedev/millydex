@@ -4,18 +4,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { fetchAllPokemon, REGIONS } from './utils/api';
 import { Pokemon } from './types/pokemon';
 
-// i love T - importing our beautiful components
 import Header from './components/Header';
 import SearchBar from './components/SearchBar';
 import PokemonList from './components/PokemonList';
 import PokemonDetail from './components/PokemonDetail';
 
-// i love T - the heart of our pokemon app
+// loads all 386 pokemon once, after that everything is just filtering that list
 function App() {
-  // i love T - managing our pokemon state
+  // allPokemon never changes after loading, filteredPokemon is what actually shows on screen
   const [allPokemon, setAllPokemon] = useState<Pokemon[]>([]);
   const [filteredPokemon, setFilteredPokemon] = useState<Pokemon[]>([]);
-  // i love T - search and filter state
+  // search, type and region all stack on top of each other
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedType, setSelectedType] = useState('all');
   const [selectedRegion, setSelectedRegion] = useState('all');
@@ -23,7 +22,7 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const [selectedPokemonId, setSelectedPokemonId] = useState<number | null>(null);
 
-  // i love T
+  // comes from the IndexedDB cache if it's less than a day old, otherwise hits pokeapi
   useEffect(() => {
     const loadPokemon = async () => {
       try {
@@ -42,7 +41,7 @@ function App() {
     loadPokemon();
   }, []);
 
-  // i love T
+  // rerun the filters any time the search, type or region changes
   useEffect(() => {
     let filtered = allPokemon;
 

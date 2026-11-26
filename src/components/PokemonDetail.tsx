@@ -27,7 +27,7 @@ const PokemonDetail: React.FC<PokemonDetailProps> = ({ pokemonId, onClose }) => 
   const [species, setSpecies] = useState<PokemonSpecies | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [level, setLevel] = useState<number>(1); // i love T - Starting at level 1
+  const [level, setLevel] = useState<number>(1); // level slider goes 1-100 and the stats below recalc off it
 
   useEffect(() => {
     const fetchData = async () => {

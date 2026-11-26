@@ -225,7 +225,7 @@ export const formatPokemonId = (id: number): string => {
   return `#${id.toString().padStart(3, '0')}`;
 };
 
-// i love T - Type-related utilities
+// tailwind colors for each type badge
 export const getTypeColor = (type: string): string => {
   const typeColors: Record<string, string> = {
     normal: 'bg-gray-400',
