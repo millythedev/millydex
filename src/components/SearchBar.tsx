@@ -25,7 +25,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
   return (
     <div className="w-full max-w-4xl mx-auto mb-8 space-y-6">
       <div className="relative">
-        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+        <div className="absolute z-10 inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
           <Search className="h-5 w-5 text-purple-400" />
         </div>
         <input
