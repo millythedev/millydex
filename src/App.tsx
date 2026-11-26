@@ -1,7 +1,7 @@
 // i love T
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { fetchAllPokemon } from './utils/api';
+import { fetchAllPokemon, REGIONS } from './utils/api';
 import { Pokemon } from './types/pokemon';
 
 // i love T - importing our beautiful components
@@ -18,6 +18,7 @@ function App() {
   // i love T - search and filter state
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedType, setSelectedType] = useState('all');
+  const [selectedRegion, setSelectedRegion] = useState('all');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedPokemonId, setSelectedPokemonId] = useState<number | null>(null);
@@ -45,6 +46,12 @@ function App() {
   useEffect(() => {
     let filtered = allPokemon;
 
+    // Filter by region (just a dex number range)
+    const region = REGIONS.find(r => r.name === selectedRegion);
+    if (region && region.name !== 'all') {
+      filtered = filtered.filter(pokemon => pokemon.id >= region.start && pokemon.id <= region.end);
+    }
+
     // Filter by type if not 'all'
     if (selectedType !== 'all') {
       filtered = filtered.filter(pokemon =>
@@ -52,16 +59,18 @@ function App() {
       );
     }
 
-    // Filter by search term
-    if (searchTerm.trim() !== '') {
+    // Filter by search term, works with names or numbers like 25 / #025
+    const term = searchTerm.trim().toLowerCase();
+    if (term !== '') {
+      const asNumber = parseInt(term.replace('#', ''), 10);
       filtered = filtered.filter(pokemon =>
-        pokemon.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        pokemon.id.toString() === searchTerm
+        pokemon.name.toLowerCase().includes(term) ||
+        pokemon.id === asNumber
       );
     }
 
     setFilteredPokemon(filtered);
-  }, [searchTerm, selectedType, allPokemon]);
+  }, [searchTerm, selectedType, selectedRegion, allPokemon]);
 
   const handleSearchChange = (value: string) => {
     setSearchTerm(value);
@@ -69,6 +78,10 @@ function App() {
 
   const handleTypeChange = (type: string) => {
     setSelectedType(type);
+  };
+
+  const handleRegionChange = (region: string) => {
+    setSelectedRegion(region);
   };
 
   const handleSelectPokemon = (id: number) => {
@@ -130,8 +143,10 @@ function App() {
         <SearchBar 
           searchTerm={searchTerm} 
           selectedType={selectedType}
+          selectedRegion={selectedRegion}
           onSearchChange={handleSearchChange}
           onTypeChange={handleTypeChange}
+          onRegionChange={handleRegionChange}
         />
         
         {error ? (

@@ -1,20 +1,24 @@
 import React from 'react';
 import { Search } from 'lucide-react';
-import { getAllTypes } from '../utils/api';
+import { getAllTypes, REGIONS } from '../utils/api';
 import { motion } from 'framer-motion';
 
 interface SearchBarProps {
   searchTerm: string;
   selectedType: string;
+  selectedRegion: string;
   onSearchChange: (value: string) => void;
   onTypeChange: (type: string) => void;
+  onRegionChange: (region: string) => void;
 }
 
 const SearchBar: React.FC<SearchBarProps> = ({ 
   searchTerm, 
   selectedType,
+  selectedRegion,
   onSearchChange,
-  onTypeChange
+  onTypeChange,
+  onRegionChange
 }) => {
   const types = getAllTypes();
 
@@ -27,7 +31,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
         <input
           type="text"
           className="block w-full pl-11 pr-3 py-4 border-2 border-purple-200 rounded-2xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 bg-white/80 backdrop-blur-sm shadow-lg transition-all duration-200"
-          placeholder="Search Pokémon by name..."
+          placeholder="Search by name or number..."
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
         />
@@ -44,6 +48,22 @@ const SearchBar: React.FC<SearchBarProps> = ({
         )}
       </div>
       
+      <div className="flex flex-wrap gap-2 justify-center">
+        {REGIONS.map(region => (
+          <button
+            key={region.name}
+            onClick={() => onRegionChange(region.name)}
+            className={`px-5 py-2 rounded-xl capitalize transition-all duration-200 font-semibold ${
+              selectedRegion === region.name
+                ? 'bg-gradient-to-r from-red-500 to-orange-400 text-white shadow-lg scale-105'
+                : 'bg-white/80 backdrop-blur-sm text-gray-700 hover:bg-white hover:shadow-md'
+            }`}
+          >
+            {region.name === 'all' ? 'all regions' : region.name}
+          </button>
+        ))}
+      </div>
+
       <motion.div 
         className="flex flex-wrap gap-2 justify-center"
         initial={{ opacity: 0, y: 20 }}

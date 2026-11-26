@@ -1,6 +1,5 @@
 // i love T - Pokemon interfaces
 export interface Pokemon {
-  stats: Array<{ base_stat: number; stat: { name: string } }>;
   id: number;
   name: string;
   sprites: {
@@ -16,27 +15,26 @@ export interface Pokemon {
       name: string;
     };
   }[];
-}
-
-export interface PokemonDetail extends Pokemon {
-  height: number;
-  weight: number;
   stats: {
     base_stat: number;
     stat: {
       name: string;
     };
   }[];
+  height: number;
+  weight: number;
   abilities: {
     ability: {
       name: string;
     };
-    is_hidden: boolean;
   }[];
   species: {
     url: string;
   };
 }
+
+// the list call already grabs everything the detail view needs
+export type PokemonDetail = Pokemon;
 
 export interface PokemonSpecies {
   flavor_text_entries: {

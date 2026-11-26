@@ -1,51 +1,37 @@
 # Milly's Pokédex
 
-A beautiful Pokédex web application featuring the original Generation 1 Pokémon. Built with React, TypeScript, and Vite.
+my version of a pokedex covering gen 1-3 (all 386). you can search by name or dex number, filter by type or region (kanto, johto, hoenn), and click any pokemon to see its stats at whatever level you want.
 
-## 🌐 Live Demo
+## Live Site
 
-Visit the live site: [Milly's Pokédex](https://millythedev.github.io/millydex/)
+[Milly's Pokédex](https://millythedev.github.io/millydex/)
 
-## ✨ Features
+## Features
 
-- Complete list of Generation 1 Pokémon
-- Detailed Pokémon information and stats
-- Level-based stat calculations
-- Search and filter functionality
-- Beautiful, responsive design
-- Offline support with IndexedDB caching
+- all 386 pokemon from gen 1-3
+- search by name or number (25 or #025 both work)
+- filter by type and by region
+- level slider that recalculates stats from level 1 to 100
+- caches everything in IndexedDB so it only hits the api once a day
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - React
 - TypeScript
 - Vite
 - Tailwind CSS
 - Framer Motion
+- [PokeAPI](https://pokeapi.co/) for all the data
 
-## 🚀 Local Development
-
-To run this project locally:
+## Running Locally
 
 ```bash
-# Clone the repository
 git clone https://github.com/millythedev/millydex.git
-
-# Navigate to the project directory
 cd millydex
-
-# Install dependencies
 npm install
-
-# Start the development server
 npm run dev
 ```
 
-## 📝 License
+## Deployment
 
-MIT License
-
-## 🙏 Acknowledgments
-
-- Data provided by [PokeAPI](https://pokeapi.co/)
-- Icons from [Lucide React](https://lucide.dev)
+pushing to main runs the GitHub Actions workflow which builds and deploys to GitHub Pages

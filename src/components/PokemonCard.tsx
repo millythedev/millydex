@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Pokemon } from '../types/pokemon';
-import { formatPokemonId, getTypeColor, capitalizeFirstLetter } from '../utils/api';
+import { formatPokemonId, getTypeColor } from '../utils/api';
 
 interface PokemonCardProps {
   pokemon: Pokemon;

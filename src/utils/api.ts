@@ -272,3 +272,11 @@ export const getAllTypes = () => [
   'steel',
   'fairy'
 ];
+
+// gen 1-3 regions by dex number
+export const REGIONS = [
+  { name: 'all', start: 1, end: POKEMON_LIMIT },
+  { name: 'kanto', start: 1, end: 151 },
+  { name: 'johto', start: 152, end: 251 },
+  { name: 'hoenn', start: 252, end: 386 },
+];
